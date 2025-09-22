@@ -1,0 +1,10 @@
+{
+  "brand": "WorkHub",
+  "contactEmail": "vladislavvandic979@gmail.com",
+  "emailjs": {
+    "enable": true,
+    "publicKey": "YOUR_PUBLIC_KEY",
+    "serviceID": "YOUR_SERVICE_ID",
+    "templateID": "YOUR_TEMPLATE_ID"
+  }
+}

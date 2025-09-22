@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>WorkHub — bliżej i przyjemniej</title>
+<link rel="icon" href="assets/favicon.svg"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<canvas id="bgfx"></canvas>
+
+<header class="top">
+  <div class="container row between center wrap">
+    <div class="brand" id="brand">WorkHub</div>
+    <nav class="nav row gap-16">
+      <a href="#app" data-i18n="nav_app">Aplikacja</a>
+      <a href="#benefits" data-i18n="nav_benefits">Korzyści</a>
+      <a href="#find" data-i18n="nav_find">Znajdź wykonawcę</a>
+      <a href="#investors" data-i18n="nav_inv">Dla inwestorów</a>
+      <a href="#video" data-i18n="nav_video">Wideo & Pitch</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+    <div class="right row gap-12">
+      <a id="contact" class="btn pill primary" href="#">Kontakt</a>
+    </div>
+  </div>
+  <div class="demo-banner" id="demoBanner" data-i18n="demo_banner">DEMO / prototyp — ceny i terminy poglądowe. Funkcje w rozwoju.</div>
+</header>
+
+<section class="hero container row gap-32" id="app">
+  <div class="col hero-copy">
+    <h1 data-i18n="hero_h1">„Znajdowanie fachowca staje się <span class='accent'>bliższe</span> i <span class='accent'>przyjemniejsze</span>.”</h1>
+    <p class="lead" data-i18n="hero_lead">Masz dość obietnic bez pokrycia i fałszywych komentarzy? W WorkHub <b>komentarze ze zdjęciami</b> przechodzą weryfikację — widzi to realny człowiek. Remont staje się przyjemnością, bo <b>Twój mistrz zawsze pod ręką</b> — dosłownie w telefonie.</p>
+    <ul class="hero-list">
+      <li data-i18n="h1">Zgłoszenie 30 s (opis, zdjęcia, budżet, adres)</li>
+      <li data-i18n="h2">Oferty z ETA i ceną + czat i rezerwacja</li>
+      <li data-i18n="h3">Płatność po odbiorze — escrow, wsparcie w sporach</li>
+      <li data-i18n="h4">Opinie ze zdjęciami — zero marketingowych bajek</li>
+    </ul>
+    <div class="cta-phrase" data-i18n="cta_phrase">Dziś zlecasz — jutro zrobione. Koniec z przypadkowymi fachowcami.</div>
+  </div>
+
+  <div class="col phone-side">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="tabs"><button class="active" data-i18n="tab_client">Klient</button><button data-i18n="tab_pro">Wykonawca</button></div>
+      <div class="screen" id="screen"></div>
+    </div>
+    <div class="legend muted small" data-i18n="legend">Klient: zgłoszenie → oferty → czat → rezerwacja • Wykonawca: profil + portfolio → weryfikacja → zlecenia • Dorywcze: koszenie, sprzątanie, pomoc</div>
+  </div>
+</section>
+
+<section class="container section" id="benefits">
+  <h2 data-i18n="benefits_t">Jak WorkHub pomaga</h2>
+  <div class="grid-2">
+    <div class="k">
+      <h3 data-i18n="benefits_c_t">Dla klientów</h3>
+      <ul class="check">
+        <li data-i18n="b_c1">Oszczędzasz 60–80% czasu — bez obdzwaniania</li>
+        <li data-i18n="b_c2">Realne ETA i widełki cenowe</li>
+        <li data-i18n="b_c3">Escrow: płatność po odbiorze + wsparcie sporów</li>
+        <li data-i18n="b_c4">Komentarze ze zdjęciami → prawdziwy obraz jakości</li>
+      </ul>
+    </div>
+    <div class="k">
+      <h3 data-i18n="benefits_p_t">Dla firm i fachowców</h3>
+      <ul class="check">
+        <li data-i18n="b_p1">Mniej wydatków na reklamę — leady przychodzą do Ciebie</li>
+        <li data-i18n="b_p2">Dopasowanie po lokalizacji, kategorii i reputacji</li>
+        <li data-i18n="b_p3">Szybkie wypłaty (escrow), kalendarz i automatyczne faktury</li>
+        <li data-i18n="b_p4">Portfolio, opinie i ranking zwiększają zaufanie</li>
+        <li data-i18n="b_p5">Dorywcze zlecenia: koszenie, sprzątanie, pomoc domowa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="find">
+  <h2 data-i18n="find_t">Znajdź wykonawcę</h2>
+  <div class="k">
+    <div class="row wrap gap-12">
+      <label class="input-label" data-i18n="f_cat">Kategoria</label>
+      <select id="fCat" class="in">
+        <option>Glazurnik</option><option>Hydraulik</option><option>Elektryk</option><option>Montaż</option><option>AGD/RTV</option>
+        <option>Koszenie trawy</option><option>Sprzątanie terenu</option><option>Pomoc domowa</option>
+      </select>
+      <label class="input-label" data-i18n="f_city">Miasto</label>
+      <select id="fCity" class="in">
+        <option>Warszawa</option><option>Kraków</option><option>Gdańsk</option><option>Wrocław</option><option>Poznań</option>
+      </select>
+      <label class="input-label" data-i18n="f_radius">Promień (km)</label>
+      <input id="fRad" class="in" type="number" value="25" min="1" max="100"/>
+      <label class="input-label" data-i18n="f_rate">Min. ocena</label>
+      <select id="fRate" class="in">
+        <option value="0">0+</option><option value="4">4.0+</option><option value="4.5" selected>4.5+</option><option value="4.8">4.8+</option>
+      </select>
+      <label class="row center gap-12"><input id="fGig" type="checkbox"/> <span data-i18n="f_gig">Tylko dorywcze</span></label>
+      <button id="fSearch" class="btn primary" data-i18n="f_btn">Szukaj</button>
+    </div>
+    <div id="cards" class="cards"></div>
+  </div>
+</section>
+
+<section class="container section" id="investors">
+  <h2 data-i18n="inv_t">Dla inwestorów</h2>
+  <div class="k">
+    <p class="muted" data-i18n="inv_note">To DEMO / wersja prototypowa. Ceny i parametry mają charakter informacyjny. Funkcje są rozwijane.</p>
+    <div class="deck">
+      <iframe class="deck-frame" src="assets/investor_deck.pdf"></iframe>
+    </div>
+    <div class="row wrap gap-12" style="margin-top:10px">
+      <a class="btn" href="assets/investor_deck.pdf" download data-i18n="inv_dl">Pobierz PDF pitch</a>
+      <a id="contact_inv" class="btn primary" href="#" data-i18n="inv_cta">Kontakt do założyciela</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="video">
+  <h2 data-i18n="video_t">Wideo i prezentacje</h2>
+  <div class="video-wrap"><img src="assets/demo.gif" alt="WorkHub demo"/></div>
+</section>
+
+<section class="container section" id="faq">
+  <h2 data-i18n="faq_t">FAQ</h2>
+  <div class="faq">
+    <details open><summary data-i18n="fq1_q">Czy muszę płacić z góry?</summary><p data-i18n="fq1_a">Nie. Depozyt escrow to blokada środków. Wypłata po odbiorze.</p></details>
+    <details><summary data-i18n="fq2_q">Co z fałszywymi opiniami?</summary><p data-i18n="fq2_a">Opinie są powiązane z zakończonym zleceniem i mogą zawierać zdjęcia. Zgłoszenia nadużyć weryfikuje moderator.</p></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="container row between wrap gap-16">
+    <div><div class="brand" id="brand2">WorkHub</div><div class="muted small">© <span id="year"></span></div></div>
+    <div class="row gap-12"><a id="footMail" href="#">E‑mail</a></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body></html>
